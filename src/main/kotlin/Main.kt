@@ -94,63 +94,198 @@ fun main() {
     //Sonuçların toplamı hesaplanacak.
     //Koşulu sağlayan ve sağlamayan değerler iki ayrı gruba ayrılacak.
 
-    val sayiListesi = listOf<Int>(
-        1,
-        12,
-        122,
-        147,
-        158,
-        4,
-        56,
-        80,
-        25,
-        31,
-        18,
-        13,
-        74,
-        127,
-        122,
-        123,
-        123,
-        49,
-        21,
-        8,
-        12,
-        4,
-        30,
-        25,
-        28
+//    val sayiListesi = listOf<Int>(
+//        1,
+//        12,
+//        122,
+//        147,
+//        158,
+//        4,
+//        56,
+//        80,
+//        25,
+//        31,
+//        18,
+//        13,
+//        74,
+//        127,
+//        122,
+//        123,
+//        123,
+//        49,
+//        21,
+//        8,
+//        12,
+//        4,
+//        30,
+//        25,
+//        28
+//    )
+//    val rangedList = mutableListOf<Int>()
+//    sayiListesi.forEach {
+//        if (isInRange(it, 80, 160)) {
+//            rangedList.add(it)
+//        }
+//    }
+//
+//println("   -- ")
+//    rangedList.forEach {
+//        if (it > 5) {
+//            println("mevcut it : $it")
+//        }
+//    }
+//
+//
+//    println("   -- ")
+//
+//    val filteredList = rangedList.map { number -> number * 2 }.distinct().sortedDescending().take(3)
+//
+//    filteredList.any { sayi -> isInRange(sayi, 15, 180) }
+//
+//
+//    var allPositive: Boolean = filteredList.all {
+//        it < 0
+//    }
+//
+//    var totalSum = filteredList.sum()
+//
+//
+//    val (criticalValues, normalValues) = filteredList.partition { number ->
+//        number > 0
+//    }
+
+
+    val mixedValues: List<Any> = listOf(
+        // Int → Double'a dönüştürülecek.
+        10,
+
+        // Double → doğrudan kullanılacak.
+        24.5,
+
+        // true → 1.0 olacak.
+        true,
+
+        // Sonuç dışı bırakılacak.
+        "Kotlin",
+
+        // Int → Double'a dönüştürülecek.
+        -8,
+
+        // false → 0.0 olacak.
+        false,
+
+        // Double → doğrudan kullanılacak.
+        91.75,
+
+        // Sonuç dışı bırakılacak.
+        "Invalid value",
+
+        // Int → Double'a dönüştürülecek.
+        42,
+
+        // Double → doğrudan kullanılacak.
+        -15.25,
+
+        // true → 1.0 olacak.
+        true,
+
+        // Sonuç dışı bırakılacak.
+        "125",
+
+        // Int → Double'a dönüştürülecek.
+        0
     )
-    val rangedList = mutableListOf<Int>()
-    sayiListesi.forEach {
-        if (isInRange(it, 80, 160)) {
-            rangedList.add(it)
+
+
+    val newList : List<Double> =mixedValues.mapNotNull { value ->
+        when (value) {
+
+            is Double -> value
+
+            is Int -> value.toDouble()
+
+            is Boolean -> if (value) 1.0 else 0.0
+
+
+            else -> null
         }
     }
+//    mixedValues.forEach { value ->
+//
+//        when (value) {
+//
+//            value as Double -> doubledList.add(value)
+//
+//            value as Boolean -> {
+//                if (value) {
+//                    doubledList.add(1.0)
+//                } else doubledList.add(0.0)
+//            }
+//
+//        }
+//    }
 
-println("   -- ")
-    rangedList.forEach {
-        if (it > 5) {
-            println("mevcut it : $it")
-        }
+
+    val measurementsBySensorId: Map<Int, Double?> = mapOf(
+        // Anahtar var ve geçerli bir değer içeriyor.
+        101 to 12.5,
+
+        // Anahtar var fakat değer null.
+        102 to null,
+
+        // Anahtar var ve geçerli bir değer içeriyor.
+        103 to 48.75,
+
+        // Sıfır değer geçerli bir Double değeridir; null değildir.
+        104 to 0.0,
+
+        // Negatif değer var.
+        105 to -14.5,
+
+        // Anahtar var ve geçerli bir değer içeriyor.
+        106 to 87.25,
+
+        // Anahtar var fakat değer null.
+        107 to null,
+
+        // Anahtar var ve geçerli bir değer içeriyor.
+        108 to 31.0
+    )
+
+    val sensorValues = measurementsBySensorId.values // neden hala double nullable ?
+
+    val total = sensorValues.filterNotNull().filter { vals -> vals > 0 }.sum()
+
+
+    println("map'deki null olmayan pozitif degerlerin toplamı ")
+
+    val nullableDoubleList = listOf<Double?>(12.0, null, null, 12.4, null, 45.000, null, 87.2104, null, -50.00, -854.0)
+
+
+    val average = calculateAverage(f1(nullableDoubleList))
+
+    println("average : " + average)
+}
+
+fun f1(liste: List<Double?>): List<Double> {
+
+// devamında pipe devam etmedi neden ?
+    val newList = liste.filterNotNull()
+        .filter { num -> num > 0 }
+
+    return newList
+}
+
+
+fun calculateAverage(numbers: List<Double>): Double {
+
+    if (numbers.isEmpty()) {
+        return 0.0
     }
 
+    var toplam = 0.0
 
-    println("   -- ")
+    numbers.forEach { n -> toplam += n }
 
-    val filteredList = rangedList.map { number -> number * 2 }.distinct().sortedDescending().take(3)
-
-    filteredList.any { sayi -> isInRange(sayi, 15, 180) }
-
-
-    var allPositive: Boolean = filteredList.all {
-        it < 0
-    }
-
-    var totalSum = filteredList.sum()
-
-
-    val (criticalValues, normalValues) = filteredList.partition { number ->
-        number > 0
-    }
+    return (toplam / numbers.size)
 }
